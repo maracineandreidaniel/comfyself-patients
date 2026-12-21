@@ -24,6 +24,6 @@ stages:
       displayName: Build an image
       inputs:
         command: build
-        dockerfile: '**/Dockerfile'
+        dockerfile: 'D:\Programming\Proiecte\Personal\ComfySelf\ComfySelf.Patients\ComfySelf.Patients\comfyself-patients\ComfySelf.Patients\Dockerfile'
         tags: |
           $(tag)
