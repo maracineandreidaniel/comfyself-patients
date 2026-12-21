@@ -36,5 +36,15 @@ stages:
     pool:
       vmImage: ubuntu-latest
     steps:
-      - script: echo "Publish stage - coming soon"
-        displayName: Placeholder
+      - task: Docker@2
+        displayName: Build and push Patients API
+        inputs:
+          containerRegistry: 'DockerHub'
+          repository: maracineee/comfyself-patients-api
+          command: 'buildAndPush'
+          Dockerfile: '$(Build.SourcesDirectory)/ComfySelf.Patients/Dockerfile'
+          buildContext: '$(Build.SourcesDirectory)'
+          tags: |
+            develop
+            develop-$(Build.BuildId)
+
