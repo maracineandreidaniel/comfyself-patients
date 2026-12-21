@@ -18,17 +18,20 @@ ARG BUILD_CONFIGURATION=Release
 
 WORKDIR /src
 
-# Copy central configuration files
-COPY ["Directory.Packages.props", "."]
+# Shared configuration
 COPY ["Directory.Build.props", "."]
+COPY ["Directory.Packages.props", "."]
 
-# Copy project files
+# API
 COPY ["ComfySelf.Patients/ComfySelf.Patients.API.csproj", "ComfySelf.Patients/"]
 
+# Application
 COPY ["ComfySelf.Patients.Application/ComfySelf.Patients.Application.csproj", "ComfySelf.Patients.Application/"]
 
+# Domain
 COPY ["ComfySelf.Patients.Domain/ComfySelf.Patients.Domain.csproj", "ComfySelf.Patients.Domain/"]
 
+# Infrastructure
 COPY ["ComfySelf.Patients.Infrastructure/ComfySelf.Patients.Infrastructure.csproj", "ComfySelf.Patients.Infrastructure/"]
 
 # Restore NuGet packages
