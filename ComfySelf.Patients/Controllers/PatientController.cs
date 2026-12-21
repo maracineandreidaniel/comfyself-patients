@@ -86,5 +86,4 @@ public class PatientController : ControllerBase
 
         return NoContent();
     }
-
 }
