@@ -3,7 +3,9 @@
 # https://docs.microsoft.com/azure/devops/pipelines/languages/docker
 
 trigger:
-- main
+  branches:
+    include:
+      - develop
 
 resources:
 - repo: self
@@ -27,4 +29,5 @@ stages:
         dockerfile: '$(Build.SourcesDirectory)/ComfySelf.Patients/Dockerfile'
         buildContext: '$(Build.SourcesDirectory)'
         tags: |
-          $(tag)
+          develop
+          develop-$(Build.BuildId)
