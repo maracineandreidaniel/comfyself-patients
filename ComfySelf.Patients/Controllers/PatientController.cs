@@ -51,6 +51,7 @@ public class PatientController : ControllerBase
         return Ok(result);
     }
 
+
     [HttpPost]
     public async Task<ActionResult<PatientDto>> Create(
         CreatePatientDto dto,
