@@ -1,33 +1,40 @@
-# Docker
-# Build a Docker image
-# https://docs.microsoft.com/azure/devops/pipelines/languages/docker
-
-trigger:
-  branches:
-    include:
-      - develop
-
-resources:
-- repo: self
-
-variables:
-  tag: '$(Build.BuildId)'
-
 stages:
+
 - stage: Build
-  displayName: Build image
+  displayName: Build application
   jobs:
-  - job: Build
-    displayName: Build
+  - job: BuildPatients
     pool:
       vmImage: ubuntu-latest
     steps:
-    - task: Docker@2
-      displayName: Build an image
-      inputs:
-        command: build
-        dockerfile: '$(Build.SourcesDirectory)/ComfySelf.Patients/Dockerfile'
-        buildContext: '$(Build.SourcesDirectory)'
-        tags: |
-          develop
-          develop-$(Build.BuildId)
+      - task: Docker@2
+        displayName: Build an image
+        inputs:
+          command: build
+          dockerfile: '$(Build.SourcesDirectory)/ComfySelf.Patients/Dockerfile'
+          buildContext: '$(Build.SourcesDirectory)'
+          tags: |
+            develop
+            develop-$(Build.BuildId)
+
+- stage: Test
+  displayName: Run tests
+  dependsOn: Build
+  jobs:
+  - job: TestPatients
+    pool:
+      vmImage: ubuntu-latest
+    steps:
+      - script: echo "Test stage - coming soon"
+        displayName: Placeholder
+
+- stage: Publish
+  displayName: Publish Docker image
+  dependsOn: Test
+  jobs:
+  - job: PublishPatients
+    pool:
+      vmImage: ubuntu-latest
+    steps:
+      - script: echo "Publish stage - coming soon"
+        displayName: Placeholder
