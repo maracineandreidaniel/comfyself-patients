@@ -1,6 +1,58 @@
+
 services:
-  comfyself.patients.api:
-    image: ${DOCKER_REGISTRY-}comfyselfpatientsapi
+
+  # ==========================================
+  # SQL SERVER
+  # ==========================================
+  patients-database:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+
+    container_name: comfyself-patients-db
+
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "${DB_PASSWORD}"
+      MSSQL_PID: Developer
+
+    ports:
+      - "1434:1433"
+
+    volumes:
+      - patients_sql_data:/var/opt/mssql
+
+    restart: unless-stopped
+
+
+  # ==========================================
+  # PATIENTS API
+  # ==========================================
+  patients-api:
+
     build:
       context: .
-      dockerfile: ComfySelf.Patients\Dockerfile
+      dockerfile: ComfySelf.Patients/Dockerfile
+
+    image: comfyself-patients-api:latest
+
+    container_name: comfyself-patients-api
+
+    ports:
+      - "8082:8080"
+
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+
+      ConnectionStrings__DefaultConnection: "Server=comfyself-db,1433;Database=ComfySelfPatientsDb;User Id=sa;Password=${DB_PASSWORD};TrustServerCertificate=True;Encrypt=True;"
+
+    depends_on:
+      - patients-database
+
+    restart: unless-stopped
+
+
+# ==========================================
+# PERSISTENT VOLUMES
+# ==========================================
+volumes:
+  patients_sql_data:
