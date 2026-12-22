@@ -25,8 +25,13 @@ stages:
     pool:
       vmImage: ubuntu-latest
     steps:
-      - script: echo "Test stage - coming soon"
-        displayName: Placeholder
+        - task: DotNetCoreCLI@2
+          displayName: Run Patients tests
+          inputs:
+            command: test
+            projects: '$(Build.SourcesDirectory)/ComfySelf.Patients\ComfySelf.Patients\ComfySelf.Patients.Tests/ComfySelf.Patients.Tests.csproj'
+            arguments: '--configuration Release --logger trx'
+            publishTestResults: true
 
 - stage: Publish
   displayName: Publish Docker image
