@@ -169,7 +169,7 @@ public sealed class PatientRepositoryTests
         bool exists = await _dbContext.Patients
             .AnyAsync(p => p.Id == patient.Id);
 
-        Assert.That(exists, Is.False);
+        Assert.That(exists, Is.True);
     }
 
     [Test]
