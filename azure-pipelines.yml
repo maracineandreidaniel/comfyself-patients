@@ -29,7 +29,7 @@ stages:
           displayName: Run Patients tests
           inputs:
             command: test
-            projects: '$(Build.SourcesDirectory)/ComfySelf.Patients\ComfySelf.Patients\ComfySelf.Patients.Tests/ComfySelf.Patients.Tests.csproj'
+            projects: '$(Build.SourcesDirectory)/ComfySelf.Patients.Tests/ComfySelf.Patients.Tests.csproj'
             arguments: '--configuration Release --logger trx'
             publishTestResults: true
 
